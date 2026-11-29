@@ -11,6 +11,8 @@ import java.util.Optional;
 public interface LoanRepository {
     Loan save(Loan loan);
 
+    List<Loan> findAll();
+
     Optional<Loan> findById(LoanId loanId);
 
     List<Loan> findActiveByMemberId(MemberId memberId);

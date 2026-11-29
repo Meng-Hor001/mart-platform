@@ -47,7 +47,7 @@ public class LoanCreateCommandHandler {
 
     @Transactional
     public CreateLoanResponse createLoan(CreateLoanCommand command) {
-        // 1. fetch remote data
+
         MemberId memberId = MemberId.of(command.memberId());
         Member member = memberPort.findMember(memberId)
                 .orElseThrow(() -> new MemberNotFoundException("Member " + command.memberId() + " not found"));
@@ -59,16 +59,13 @@ public class LoanCreateCommandHandler {
         List<Book> books = catalogPort.findAvailableBooks(bookIds);
         checkAllBooksFound(bookIds, books);
 
-        // 2. fetch local data
         List<Loan> activeLoans = loanRepository.findActiveByMemberId(memberId);
 
-        // 3. domain: validate (L3 + L4) and initialize -> REQUESTED
         Loan loan = loanDataMapper.createLoanCommandToLoan(command, books);
         int loanDays = command.loanDays() == null ? 14 : command.loanDays();
         loanDomainService.validateAndInitiateLoan(loan, member, books, activeLoans, LocalDate.now(), loanDays);
         loanRepository.save(loan);
 
-        // 4. reserve copies in catalog
         List<CopyId> copyIds = loan.getItems().stream()
                 .map(item -> item.getBookCopy().getId())
                 .toList();
@@ -80,10 +77,8 @@ public class LoanCreateCommandHandler {
             return loanDataMapper.loanToCreateLoanResponse(loan, e.getMessage());
         }
 
-        // 5. REQUESTED -> ACTIVE
         LoanCreatedEvent event = loanDomainService.activateLoan(loan);
         loanRepository.save(loan);
-        // TODO later: publish event to Kafka
 
         return loanDataMapper.loanToCreateLoanResponse(loan, "Loan created successfully");
     }

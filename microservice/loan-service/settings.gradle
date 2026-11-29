@@ -23,6 +23,7 @@ rootProject.name= "loan-service"
 
 include 'loan-service-main'
 include 'loan-service-persistence'
+include 'loan-service-restclient'
 include 'loan-service-restapi'
 include 'loan-service-domain:loan-application-service'
 include 'loan-service-domain:loan-domain-core'

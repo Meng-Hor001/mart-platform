@@ -29,6 +29,9 @@
                   <project path="$PROJECT_DIR$/microservice/customer-service/customer-service-domain" />
                   <project path="$PROJECT_DIR$/microservice/customer-service/customer-service-domain/customer-application-service" />
                   <project path="$PROJECT_DIR$/microservice/customer-service/customer-service-domain/customer-domain-core" />
+                  <project path="$PROJECT_DIR$/microservice/customer-service/customer-service-main" />
+                  <project path="$PROJECT_DIR$/microservice/customer-service/customer-service-persistence" />
+                  <project path="$PROJECT_DIR$/microservice/customer-service/customer-service-restapi" />
                 </projects>
               </build>
               <build path="$PROJECT_DIR$/microservice/loan-service" name="loan-service">
@@ -40,6 +43,7 @@
                   <project path="$PROJECT_DIR$/microservice/loan-service/loan-service-main" />
                   <project path="$PROJECT_DIR$/microservice/loan-service/loan-service-persistence" />
                   <project path="$PROJECT_DIR$/microservice/loan-service/loan-service-restapi" />
+                  <project path="$PROJECT_DIR$/microservice/loan-service/loan-service-restclient" />
                 </projects>
               </build>
             </builds>
@@ -57,6 +61,9 @@
             <option value="$PROJECT_DIR$/microservice/customer-service/customer-service-domain" />
             <option value="$PROJECT_DIR$/microservice/customer-service/customer-service-domain/customer-application-service" />
             <option value="$PROJECT_DIR$/microservice/customer-service/customer-service-domain/customer-domain-core" />
+            <option value="$PROJECT_DIR$/microservice/customer-service/customer-service-main" />
+            <option value="$PROJECT_DIR$/microservice/customer-service/customer-service-persistence" />
+            <option value="$PROJECT_DIR$/microservice/customer-service/customer-service-restapi" />
             <option value="$PROJECT_DIR$/microservice/loan-service" />
             <option value="$PROJECT_DIR$/microservice/loan-service/loan-service-domain" />
             <option value="$PROJECT_DIR$/microservice/loan-service/loan-service-domain/loan-application-service" />
@@ -64,6 +71,7 @@
             <option value="$PROJECT_DIR$/microservice/loan-service/loan-service-main" />
             <option value="$PROJECT_DIR$/microservice/loan-service/loan-service-persistence" />
             <option value="$PROJECT_DIR$/microservice/loan-service/loan-service-restapi" />
+            <option value="$PROJECT_DIR$/microservice/loan-service/loan-service-restclient" />
           </set>
         </option>
         <option name="myGradleHome" value="" />

@@ -24,8 +24,6 @@ public class Loan extends AggregateRoot<LoanId> {
     private int extensionCount;
     private List<String> failureMessages;
 
-
-    //----------- Validate -------------//
     public void validateLoan(){
         validateInitiateLoan();
         validateItems();
@@ -59,7 +57,6 @@ public class Loan extends AggregateRoot<LoanId> {
         }
     }
 
-    // --------------- initialize ------------//
     public void initializeLoan(LocalDate today, int loanDays) {
         super.setId(LoanId.generate());
         this.period = LoanPeriod.start(today, loanDays);
@@ -77,7 +74,6 @@ public class Loan extends AggregateRoot<LoanId> {
         }
     }
 
-    // --------- state transitions -----------//
     public void activate() {
         if (status != LoanStatus.REQUESTED) {
             throw new LoanDomainException("Loan is not in correct state for activate: " + status);
@@ -85,7 +81,6 @@ public class Loan extends AggregateRoot<LoanId> {
         this.status = LoanStatus.ACTIVE;
     }
 
-    // REQUESTED -> CANCELLED   (e.g. catalog PATCH returned 409)
     public void cancel(List<String> messages) {
         if (status != LoanStatus.REQUESTED) {
             throw new LoanDomainException("Loan is not in correct state for cancel: " + status);
@@ -112,7 +107,6 @@ public class Loan extends AggregateRoot<LoanId> {
         this.status = LoanStatus.EXTENDED;
     }
 
-    // ACTIVE | EXTENDED -> OVERDUE   (called by a daily scheduler)
     public void markOverdue(LocalDate today, Money dailyRate) {
         if (!statusIs(LoanStatus.ACTIVE, LoanStatus.EXTENDED)) {
             throw new LoanDomainException("Loan is not in correct state for markOverdue: " + status);
@@ -130,7 +124,6 @@ public class Loan extends AggregateRoot<LoanId> {
         }
         validateReturnedCopies(returnedCopies);
 
-        // all checks passed -> now change state
         Money total = lateFine(today, dailyRate);
         for (ReturnedCopy returned : returnedCopies) {
             LoanItem item = findItem(returned.copyId());
@@ -153,7 +146,7 @@ public class Loan extends AggregateRoot<LoanId> {
             if (!seen.add(returned.copyId())) {
                 throw new LoanDomainException("Copy returned twice: " + returned.copyId().id());
             }
-            findItem(returned.copyId());   // throws if the copy is not in THIS loan
+            findItem(returned.copyId());
         }
     }
 
@@ -175,8 +168,8 @@ public class Loan extends AggregateRoot<LoanId> {
     private Money conditionFine(BookCondition condition, Money replacementCost) {
         return switch (condition) {
             case GOOD    -> Money.ZERO;
-            case DAMAGED -> replacementCost.multiply(new BigDecimal("0.30"));   // 30% of cost
-            case LOST    -> replacementCost;                                    // full cost
+            case DAMAGED -> replacementCost.multiply(new BigDecimal("0.30"));
+            case LOST    -> replacementCost;
         };
     }
 
@@ -197,7 +190,6 @@ public class Loan extends AggregateRoot<LoanId> {
                 .filter(message -> message != null && !message.isBlank())
                 .forEach(failureMessages::add);
     }
-
 
     private Loan(Builder builder) {
         super.setId(builder.id);

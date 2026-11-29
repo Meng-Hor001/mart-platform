@@ -19,6 +19,16 @@ public class LoanItem extends BaseEntity<LoanItemId> {
         this.bookCopy = bookCopy;
     }
 
+    public static LoanItem restore(LoanItemId id, LoanId loanId, BookCopy bookCopy,
+                                   BookCondition condition, String damagePhotoUrl) {
+        LoanItem item = new LoanItem(bookCopy);
+        item.setId(id);
+        item.loanId = loanId;
+        item.condition = condition;
+        item.damagePhotoUrl = damagePhotoUrl;
+        return item;
+    }
+
     void initializeLoanItem(LoanId loanId, LoanItemId loanItemId) {
         this.loanId = loanId;
         super.setId(loanItemId);

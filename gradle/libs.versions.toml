@@ -14,7 +14,6 @@ spring-boot-starter-data-r2dbc = {module = "org.springframework.boot:spring-boot
 springdoc-openapi-starter-webmvc-ui = {module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "spring-doc-openapi"}
 
 
-# ORDER SERVICE
 order-application-service = {module = "kh.edu.istad:order-application-service"}
 order-domain-core = {module = "kh.edu.istad:order-domain-core"}
 

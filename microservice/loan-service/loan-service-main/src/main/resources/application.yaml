@@ -1,7 +1,15 @@
 spring:
+  config:
+    import: optional:file:../../../.env[.properties]
+  http:
+    serviceclient:
+      member:
+        base-url: http://localhost:9200
+      catalog:
+        base-url: http://localhost:9300
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: update
     show-sql: true
     properties:
       hibernate:
