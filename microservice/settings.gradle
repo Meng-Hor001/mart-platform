@@ -20,3 +20,4 @@ rootProject.name = 'microservices'
 
 includeBuild 'customer-service'
 includeBuild 'loan-service'
+includeBuild 'business-service'
