@@ -1,18 +1,10 @@
 plugins {
-    id 'java'
-}
-
-group = 'kh.edu.istad'
-version = '1.0-SNAPSHOT'
-
-repositories {
-    mavenCentral()
+    id 'spring-common-conventions'
 }
 
 dependencies {
-    testImplementation platform('org.junit:junit-bom:6.0.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    api 'kh.edu.istad:business-domain-core'
+    implementation 'io.projectreactor:reactor-core'
 }
 
 test {

@@ -4,6 +4,7 @@ java-language-version = "25"
 spring-boot-gradle-plugin = "4.1.1"
 dependency-management-plugin = "1.1.7"
 spring-doc-openapi = "3.2.0"
+springdoc = "3.1.1"
 
 [libraries]
 spring-boot-gradle-plugin = {module = "org.springframework.boot:spring-boot-gradle-plugin", version.ref = "spring-boot-gradle-plugin"}
@@ -12,7 +13,9 @@ spring-boot-starter-data-r2dbc = {module = "org.springframework.boot:spring-boot
 
 
 springdoc-openapi-starter-webmvc-ui = {module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "spring-doc-openapi"}
-
+springdoc-common         = { module = "org.springdoc:springdoc-openapi-starter-common",         version.ref = "springdoc" }
+springdoc-webmvc-scalar  = { module = "org.springdoc:springdoc-openapi-starter-webmvc-scalar",  version.ref = "springdoc" }
+springdoc-webflux-scalar = { module = "org.springdoc:springdoc-openapi-starter-webflux-scalar", version.ref = "springdoc" }
 
 order-application-service = {module = "kh.edu.istad:order-application-service"}
 order-domain-core = {module = "kh.edu.istad:order-domain-core"}
