@@ -8,15 +8,15 @@ import kh.edu.istad.platform.business.application.port.out.BusinessRepository;
 import kh.edu.istad.platform.business.domain.entity.Business;
 import kh.edu.istad.platform.domain.valueobject.BusinessId;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.UUID;
 
-@Component
+@Service
 @RequiredArgsConstructor
-public class BusinessQueryHandler {
+public class QueryBusinessUseCase {
     private final BusinessRepository businessRepository;
     private final BusinessDataMapper businessDataMapper;
 
@@ -30,9 +30,9 @@ public class BusinessQueryHandler {
                 .flatMapIterable(Business::getProducts)
                 .map(businessDataMapper::productToProductResponse);
     }
-    public Mono<Business> findBusiness(UUID businessId){
+    private Mono<Business> findBusiness(UUID businessId){
         return businessRepository.findById(BusinessId.of(businessId))
                 .switchIfEmpty(Mono.error(()->
-                        new BusinessNotFoundException("Business" + businessId + "not found")));
+                        new BusinessNotFoundException("Business " + businessId + " not found")));
     }
 }

@@ -15,7 +15,7 @@ import reactor.core.publisher.Mono;
 @Validated
 @Service
 @RequiredArgsConstructor
-public class BusinessRegisterCommandHandler {
+public class CreateBusinessUseCase {
     private final InitiateBusinessUseCase initiateBusinessUseCase;
     private final BusinessRepository businessRepository;
     private final BusinessDataMapper businessDataMapper;

@@ -1,0 +1,29 @@
+pluginManagement {
+    includeBuild('../../build-logic')
+
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+    }
+
+    versionCatalogs {
+        libs {
+            from(files("../../gradle/libs.versions.toml"))
+        }
+    }
+}
+
+rootProject.name= "order-service"
+
+include 'order-service-main'
+include 'order-service-persistence'
+include 'order-service-restclient'
+include 'order-service-restapi'
+include 'order-service-domain:order-application-service'
+include 'order-service-domain:order-domain-core'

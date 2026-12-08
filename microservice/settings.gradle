@@ -6,9 +6,11 @@ pluginManagement {
         mavenCentral()
     }
 }
-
-includeBuild('../istad-common')
 dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+    }
+
     versionCatalogs {
         libs {
             from(files("../gradle/libs.versions.toml"))
@@ -16,8 +18,18 @@ dependencyResolutionManagement {
     }
 }
 
+
 rootProject.name = 'microservices'
 
-includeBuild 'customer-service'
-includeBuild 'loan-service'
 includeBuild 'business-service'
+includeBuild 'catalog-service'
+includeBuild 'customer-service'
+includeBuild 'delivery-service'
+includeBuild 'gateway-service'
+includeBuild 'inventory-service'
+includeBuild 'loan-service'
+includeBuild 'notification-service'
+includeBuild 'order-service'
+includeBuild 'payment-service'
+includeBuild 'promotion-service'
+includeBuild 'recommendation-service'

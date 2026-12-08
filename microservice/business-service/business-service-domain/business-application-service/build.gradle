@@ -4,7 +4,7 @@ plugins {
 
 dependencies {
     api 'kh.edu.istad:business-domain-core'
-    implementation 'io.projectreactor:reactor-core'
+    api 'io.projectreactor:reactor-core'
 }
 
 test {

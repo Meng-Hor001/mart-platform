@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: business-service
+  mongodb:
+    uri: mongodb://admin:Hor%401111@localhost:27017/mart_platform?authSource=admin
+    representation:
+      uuid: standard
+  data:
+    mongodb:
+      auto-index-creation: true
+
+server:
+  port: 9500

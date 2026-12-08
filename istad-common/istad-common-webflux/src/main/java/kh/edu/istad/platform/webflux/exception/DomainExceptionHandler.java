@@ -8,21 +8,18 @@ import kh.edu.istad.platform.webflux.dto.ErrorApiResponse;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.*;
-import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.bind.support.WebExchangeBindException;
-import org.springframework.web.reactive.result.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.ServerWebInputException;
-import reactor.core.publisher.Mono;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestControllerAdvice
 @Order(Ordered.LOWEST_PRECEDENCE)
-public class DomainExceptionHandler extends ResponseEntityExceptionHandler {
+public class DomainExceptionHandler  {
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<ErrorApiResponse> handleNotFound(NotFoundException e, ServerWebExchange exchange) {
         return build(HttpStatus.NOT_FOUND, "Resource not found", e.getMessage(), exchange);

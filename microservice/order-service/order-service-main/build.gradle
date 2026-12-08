@@ -1,0 +1,16 @@
+plugins {
+    id 'spring-boot-common-conventions'
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'kh.edu.istad:order-service-restapi'
+    implementation 'kh.edu.istad:order-service-persistence'
+    implementation 'kh.edu.istad:order-service-restclient'
+    implementation 'kh.edu.istad:order-application-service'
+    runtimeOnly 'org.postgresql:postgresql'
+}
+
+test {
+    useJUnitPlatform()
+}
